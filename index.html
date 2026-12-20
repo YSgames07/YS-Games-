@@ -1,167 +1,251 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>YS Games - Play Free Online Games</title>
+<meta name="description" content="Play exciting free online games at YS Games. Discover adventure, racing, arcade and monster games on mobile and computer.">
+
 <style>
-#mobileControls {
-  display: none;
-  position: fixed;
-  bottom: 25px;
-  left: 20px;
-  right: 20px;
-  z-index: 9999;
-  justify-content: space-between;
-  align-items: end;
-  pointer-events: none;
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+ font-family:Arial,sans-serif;
+ background:#101426;
+ color:white;
 }
-
-#joystick {
-  width: 125px;
-  height: 125px;
-  border-radius: 50%;
-  background: #ffffff44;
-  border: 3px solid white;
-  position: relative;
-  pointer-events: auto;
-  touch-action: none;
+header{
+ background:#1b2440;
+ padding:17px 5%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+ position:sticky;
+ top:0;
+ z-index:10;
 }
-
-#stick {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: #168cff;
-  border: 3px solid white;
-  position: absolute;
-  left: 34px;
-  top: 34px;
+.logo{font-size:29px;font-weight:900}
+.logo span{color:#ffce38}
+nav{display:flex;gap:9px;flex-wrap:wrap}
+nav button{
+ background:#303c60;
+ color:white;
+ border:0;
+ padding:11px 15px;
+ border-radius:20px;
+ cursor:pointer;
 }
-
-#jumpBtn, #toggleControls {
-  border: 2px solid white;
-  border-radius: 50%;
-  background: #168cff;
-  color: white;
-  font-weight: bold;
-  cursor: pointer;
-  pointer-events: auto;
+nav button.active,nav button:hover{background:#287cff}
+#search{
+ padding:12px 17px;
+ border:0;
+ border-radius:25px;
+ width:210px;
 }
-
-#jumpBtn {
-  width: 75px;
-  height: 75px;
+.hero{
+ margin:25px auto;
+ width:92%;
+ padding:65px 15px;
+ text-align:center;
+ border-radius:25px;
+ background:linear-gradient(120deg,#087cff,#722ce0,#ed4ba8);
 }
-
-#toggleControls {
-  position: fixed;
-  right: 15px;
-  bottom: 15px;
-  z-index: 10000;
-  padding: 12px;
-  border-radius: 25px;
+.hero h1{font-size:clamp(32px,6vw,55px)}
+.hero p{margin:15px;font-size:18px}
+.hero button{
+ background:#ffce38;
+ border:0;
+ padding:14px 28px;
+ border-radius:25px;
+ font-weight:bold;
+ cursor:pointer;
 }
-
-@media (pointer: coarse) {
-  #mobileControls { display: flex; }
+section{padding:20px 4% 35px}
+.heading{font-size:27px;margin-bottom:20px}
+.games{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(165px,1fr));
+ gap:18px;
+}
+.game{
+ background:#202b4b;
+ border-radius:17px;
+ overflow:hidden;
+ text-align:center;
+ padding-bottom:17px;
+ transition:.2s;
+}
+.game:hover{transform:translateY(-5px)}
+.art{
+ height:145px;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:65px;
+ background:linear-gradient(140deg,#087cff,#7435db);
+}
+.game h3{margin:15px 5px}
+.play{
+ display:inline-block;
+ background:#713aff;
+ color:white;
+ text-decoration:none;
+ border:0;
+ padding:11px 27px;
+ border-radius:25px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.play:hover{background:#985fff}
+.coming{
+ background:#4a5673;
+ cursor:default;
+}
+#empty{display:none;padding:20px}
+footer{
+ margin-top:30px;
+ padding:35px 15px;
+ text-align:center;
+ background:#1b2440;
+ color:#bdc8e3;
+}
+footer h2{color:white;margin-bottom:10px}
+@media(max-width:600px){
+ header{justify-content:center}
+ nav{justify-content:center}
+ #search{width:100%}
+ .games{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .art{height:115px}
+ .hero{padding:45px 12px}
 }
 </style>
+</head>
 
-<button id="toggleControls">Controls ON/OFF</button>
+<body>
 
-<div id="mobileControls">
-  <div id="joystick">
-    <div id="stick"></div>
-  </div>
-  <button id="jumpBtn">JUMP</button>
+<header>
+ <div class="logo">🎮 YS <span>Games</span></div>
+
+ <nav>
+  <button class="active" data-cat="all">Home</button>
+  <button data-cat="all">All Games</button>
+  <button data-cat="adventure">Adventure</button>
+  <button data-cat="racing">Racing</button>
+  <button data-cat="arcade">Arcade</button>
+  <button data-cat="monster">Monster</button>
+ </nav>
+
+ <input id="search" placeholder="🔍 Search games...">
+</header>
+
+<div class="hero">
+ <h1>Welcome to YS Games!</h1>
+ <p>Discover Amazing Games. Play Anywhere!</p>
+ <p>Free games for mobile and computer.</p>
+ <button onclick="document.getElementById('allgames').scrollIntoView({behavior:'smooth'})">
+  PLAY GAMES ▶
+ </button>
 </div>
 
+<section id="allgames">
+ <h2 class="heading">🔥 Popular Games</h2>
+
+ <div class="games" id="gameList">
+
+  <div class="game" data-cat="adventure">
+   <div class="art">🏙️🚗</div>
+   <h3>YS City</h3>
+   <a class="play" href="https://ysgames07.github.io/YS-city-Game/">PLAY ▶</a>
+  </div>
+
+  <div class="game" data-cat="monster">
+   <div class="art">🐉</div>
+   <h3>Monster World</h3>
+   <button class="play coming" disabled>Coming Soon</button>
+  </div>
+
+  <div class="game" data-cat="racing">
+   <div class="art">🏎️</div>
+   <h3>Racing Fever</h3>
+   <button class="play coming" disabled>Coming Soon</button>
+  </div>
+
+  <div class="game" data-cat="arcade">
+   <div class="art">🎯</div>
+   <h3>Arcade Challenge</h3>
+   <button class="play coming" disabled>Coming Soon</button>
+  </div>
+
+  <div class="game" data-cat="adventure">
+   <div class="art">🌲⚔️</div>
+   <h3>Adventure World</h3>
+   <button class="play coming" disabled>Coming Soon</button>
+  </div>
+
+  <div class="game" data-cat="monster">
+   <div class="art">🥚✨</div>
+   <h3>Monster Quest</h3>
+   <button class="play coming" disabled>Coming Soon</button>
+  </div>
+
+  <div class="game" data-cat="arcade">
+   <div class="art">🧩</div>
+   <h3>Puzzle World</h3>
+   <button class="play coming" disabled>Coming Soon</button>
+  </div>
+
+  <div class="game" data-cat="racing">
+   <div class="art">🏁</div>
+   <h3>Speed Racing</h3>
+   <button class="play coming" disabled>Coming Soon</button>
+  </div>
+
+ </div>
+ <p id="empty">No games found!</p>
+</section>
+
+<section>
+ <h2 class="heading">🌟 More Games Coming Soon</h2>
+ <p>Stay tuned for new adventures, racing games and exciting challenges!</p>
+</section>
+
+<footer>
+ <h2>🎮 YS Games</h2>
+ <p>Play • Explore • Enjoy</p>
+ <p>© 2026 YS Games</p>
+</footer>
+
 <script>
-const joystick = document.getElementById("joystick");
-const stick = document.getElementById("stick");
-const jumpBtn = document.getElementById("jumpBtn");
-const mobileControls = document.getElementById("mobileControls");
-const toggle = document.getElementById("toggleControls");
+const cards=[...document.querySelectorAll(".game")];
+const search=document.getElementById("search");
+const buttons=document.querySelectorAll("nav button");
+let selected="all";
 
-const activeKeys = new Set();
-let pointerId = null;
-let enabled = true;
-
-function keyChange(key, down) {
-  if (down && !activeKeys.has(key)) {
-    activeKeys.add(key);
-    window.dispatchEvent(new KeyboardEvent("keydown", {
-      key, bubbles: true
-    }));
-  }
-
-  if (!down && activeKeys.has(key)) {
-    activeKeys.delete(key);
-    window.dispatchEvent(new KeyboardEvent("keyup", {
-      key, bubbles: true
-    }));
-  }
+function filterGames(){
+ let count=0;
+ cards.forEach(card=>{
+  const name=card.querySelector("h3").textContent.toLowerCase();
+  const matchName=name.includes(search.value.toLowerCase());
+  const matchCat=selected==="all"||card.dataset.cat===selected;
+  card.style.display=matchName&&matchCat?"":"none";
+  if(matchName&&matchCat)count++;
+ });
+ document.getElementById("empty").style.display=count?"none":"block";
 }
-
-function releaseAll() {
-  ["w","a","s","d"," "].forEach(k => keyChange(k,false));
-}
-
-function updateJoystick(e) {
-  const rect = joystick.getBoundingClientRect();
-  let x = e.clientX - (rect.left + rect.width/2);
-  let y = e.clientY - (rect.top + rect.height/2);
-
-  const distance = Math.hypot(x,y);
-  const max = 38;
-
-  if(distance > max) {
-    x = x / distance * max;
-    y = y / distance * max;
-  }
-
-  stick.style.transform =
-    `translate(${x}px, ${y}px)`;
-
-  const threshold = 12;
-
-  keyChange("w", y < -threshold);
-  keyChange("s", y > threshold);
-  keyChange("a", x < -threshold);
-  keyChange("d", x > threshold);
-}
-
-joystick.addEventListener("pointerdown", e => {
-  if(!enabled) return;
-  pointerId = e.pointerId;
-  joystick.setPointerCapture(pointerId);
-  updateJoystick(e);
+search.addEventListener("input",filterGames);
+buttons.forEach(btn=>{
+ btn.addEventListener("click",()=>{
+  selected=btn.dataset.cat;
+  buttons.forEach(b=>b.classList.remove("active"));
+  btn.classList.add("active");
+  filterGames();
+ });
 });
-
-joystick.addEventListener("pointermove", e => {
-  if(e.pointerId === pointerId) updateJoystick(e);
-});
-
-function stopJoystick() {
-  pointerId = null;
-  stick.style.transform = "translate(0px,0px)";
-  ["w","a","s","d"].forEach(k=>keyChange(k,false));
-}
-
-joystick.addEventListener("pointerup",stopJoystick);
-joystick.addEventListener("pointercancel",stopJoystick);
-
-jumpBtn.addEventListener("pointerdown",e=>{
-  e.preventDefault();
-  if(enabled) keyChange(" ",true);
-});
-
-["pointerup","pointercancel","lostpointercapture"].forEach(event=>{
-  jumpBtn.addEventListener(event,()=>keyChange(" ",false));
-});
-
-toggle.addEventListener("click",()=>{
-  enabled = !enabled;
-  mobileControls.style.display = enabled ? "flex" : "none";
-  toggle.textContent = enabled ? "Controls ON" : "Controls OFF";
-  if(!enabled) releaseAll();
-});
-
-window.addEventListener("blur",releaseAll);
 </script>
+
+</body>
+</html>
+
+
