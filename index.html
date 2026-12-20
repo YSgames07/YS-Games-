@@ -1,0 +1,167 @@
+
+<style>
+#mobileControls {
+  display: none;
+  position: fixed;
+  bottom: 25px;
+  left: 20px;
+  right: 20px;
+  z-index: 9999;
+  justify-content: space-between;
+  align-items: end;
+  pointer-events: none;
+}
+
+#joystick {
+  width: 125px;
+  height: 125px;
+  border-radius: 50%;
+  background: #ffffff44;
+  border: 3px solid white;
+  position: relative;
+  pointer-events: auto;
+  touch-action: none;
+}
+
+#stick {
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: #168cff;
+  border: 3px solid white;
+  position: absolute;
+  left: 34px;
+  top: 34px;
+}
+
+#jumpBtn, #toggleControls {
+  border: 2px solid white;
+  border-radius: 50%;
+  background: #168cff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+#jumpBtn {
+  width: 75px;
+  height: 75px;
+}
+
+#toggleControls {
+  position: fixed;
+  right: 15px;
+  bottom: 15px;
+  z-index: 10000;
+  padding: 12px;
+  border-radius: 25px;
+}
+
+@media (pointer: coarse) {
+  #mobileControls { display: flex; }
+}
+</style>
+
+<button id="toggleControls">Controls ON/OFF</button>
+
+<div id="mobileControls">
+  <div id="joystick">
+    <div id="stick"></div>
+  </div>
+  <button id="jumpBtn">JUMP</button>
+</div>
+
+<script>
+const joystick = document.getElementById("joystick");
+const stick = document.getElementById("stick");
+const jumpBtn = document.getElementById("jumpBtn");
+const mobileControls = document.getElementById("mobileControls");
+const toggle = document.getElementById("toggleControls");
+
+const activeKeys = new Set();
+let pointerId = null;
+let enabled = true;
+
+function keyChange(key, down) {
+  if (down && !activeKeys.has(key)) {
+    activeKeys.add(key);
+    window.dispatchEvent(new KeyboardEvent("keydown", {
+      key, bubbles: true
+    }));
+  }
+
+  if (!down && activeKeys.has(key)) {
+    activeKeys.delete(key);
+    window.dispatchEvent(new KeyboardEvent("keyup", {
+      key, bubbles: true
+    }));
+  }
+}
+
+function releaseAll() {
+  ["w","a","s","d"," "].forEach(k => keyChange(k,false));
+}
+
+function updateJoystick(e) {
+  const rect = joystick.getBoundingClientRect();
+  let x = e.clientX - (rect.left + rect.width/2);
+  let y = e.clientY - (rect.top + rect.height/2);
+
+  const distance = Math.hypot(x,y);
+  const max = 38;
+
+  if(distance > max) {
+    x = x / distance * max;
+    y = y / distance * max;
+  }
+
+  stick.style.transform =
+    `translate(${x}px, ${y}px)`;
+
+  const threshold = 12;
+
+  keyChange("w", y < -threshold);
+  keyChange("s", y > threshold);
+  keyChange("a", x < -threshold);
+  keyChange("d", x > threshold);
+}
+
+joystick.addEventListener("pointerdown", e => {
+  if(!enabled) return;
+  pointerId = e.pointerId;
+  joystick.setPointerCapture(pointerId);
+  updateJoystick(e);
+});
+
+joystick.addEventListener("pointermove", e => {
+  if(e.pointerId === pointerId) updateJoystick(e);
+});
+
+function stopJoystick() {
+  pointerId = null;
+  stick.style.transform = "translate(0px,0px)";
+  ["w","a","s","d"].forEach(k=>keyChange(k,false));
+}
+
+joystick.addEventListener("pointerup",stopJoystick);
+joystick.addEventListener("pointercancel",stopJoystick);
+
+jumpBtn.addEventListener("pointerdown",e=>{
+  e.preventDefault();
+  if(enabled) keyChange(" ",true);
+});
+
+["pointerup","pointercancel","lostpointercapture"].forEach(event=>{
+  jumpBtn.addEventListener(event,()=>keyChange(" ",false));
+});
+
+toggle.addEventListener("click",()=>{
+  enabled = !enabled;
+  mobileControls.style.display = enabled ? "flex" : "none";
+  toggle.textContent = enabled ? "Controls ON" : "Controls OFF";
+  if(!enabled) releaseAll();
+});
+
+window.addEventListener("blur",releaseAll);
+</script>
